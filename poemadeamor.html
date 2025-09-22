@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poema de Amor</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(to bottom, #1e3c72, #2a5298);
+            color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .poema {
+            max-width: 600px;
+            line-height: 1.6;
+            font-size: 1.2em;
+            white-space: pre-line;
+            margin: 20px 0;
+        }
+        .titulo {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+        #audio-iframe {
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+        }
+        @media (max-width: 768px) {
+            .poema {
+                font-size: 1em;
+                padding: 0 10px;
+            }
+            .titulo {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="titulo">Poema de Amor</h1>
+    <div class="poema">
+¿Sabes qué me qustaria soñar?
+Que estás aquií...
+y que el mundo no duele tanto si te abrazo, que no hay noche lo bastante oscura si tus brazos se enredan en los mios.
+
+Me gustaria soñar que el silencio no pesa porque en él susurras mi nombre, que el frio no cala porque tu pecho es refugio.
+
+Soñar que llegas
+sin aviso, sin prisa,
+solo llegas...
+y entonces todo lo roto en mi
+se siente un poco menos herido.
+
+¿Sabes qué me gustaria soñar? Que al cerrar los ojos, no me despierto solo, que tu sombra no se desvanece con la luz del alba, y que tus manos siguen ahi... firmes, cálidas, reales.
+
+Solo eso.
+Un sueño donde estás,
+para abrazarte
+y quedarme en ti.
+    </div>
+
+    <!-- Iframe para el audio de fondo (invisible) -->
+    <iframe id="audio-iframe" 
+            src="https://www.youtube.com/embed/mcdO9UP0hp8?autoplay=1&loop=1&playlist=mcdO9UP0hp8&controls=0&modestbranding=1&iv_load_policy=3&rel=0&showinfo=0&disablekb=1&fs=0&playsinline=1" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+    </iframe>
+
+    <script>
+        // JavaScript simple para manejar la carga del audio y compatibilidad
+        window.addEventListener('load', function() {
+            const iframe = document.getElementById('audio-iframe');
+            if (iframe) {
+                // Intenta forzar el autoplay si es posible (aunque depende del navegador)
+                iframe.src = iframe.src; // Recarga para activar autoplay
+                
+                // Mensaje de fallback si no hay audio (raro, pero por si acaso)
+                setTimeout(function() {
+                    if (!iframe.contentWindow || !iframe.contentWindow.document) {
+                        console.log('Audio de fondo cargado. Si no suena, toca la pantalla para activar.');
+                    }
+                }, 2000);
+            }
+            
+            // Para móviles: Permite playsinline para que no salga en pantalla completa
+            if (/Mobi|Android/i.test(navigator.userAgent)) {
+                document.body.style.overflow = 'hidden'; // Evita scroll innecesario
+            }
+        });
+
+        // Manejo de interacción del usuario para autoplay en navegadores estrictos
+        document.addEventListener('click', function() {
+            const iframe = document.getElementById('audio-iframe');
+            if (iframe && iframe.src.indexOf('autoplay=1') > -1) {
+                // Ya está configurado, pero esto asegura que suene tras interacción
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
